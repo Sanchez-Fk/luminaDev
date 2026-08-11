@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Lumina Dev es un estudio digital independiente que diseña y construye webs a medida para negocios de LATAM: presencia sólida, movimiento con propósito y una experiencia que convierte." />
+    <meta name="theme-color" content="#0a0a08" />
+    <title>Lumina Dev — Experiencias digitales que brillan</title>
+
+    <meta property="og:title" content="Lumina Dev — Experiencias digitales que brillan" />
+    <meta property="og:description" content="Diseñamos y construimos webs a medida, con movimiento y claridad, para negocios que quieren verse tan bien como funcionan." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="assets/hero-poster.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preload" as="video" href="assets/hero-loop.mp4" type="video/mp4" />
+
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+    <script defer src="https://unpkg.com/lenis@1/dist/lenis.min.js"></script>
+    <script defer src="script.js"></script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "Lumina Dev",
+      "description": "Estudio digital independiente: landing pages, identidad web y experiencias interactivas a medida para negocios de LATAM.",
+      "areaServed": "LATAM",
+      "email": "ingeniero.sanchez.06@gmail.com",
+      "url": "https://luminadev.studio"
+    }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+    <div class="cursor-glow" aria-hidden="true"></div>
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="site-header" data-header>
+      <a class="brand" href="#inicio" aria-label="Lumina Dev, inicio"><span class="brand-mark">L</span> LUMINA<span>DEV</span></a>
+      <nav id="site-nav" aria-label="Navegación principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#proyectos">Prototipos</a>
+        <a href="#planes">Empecemos</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <a class="header-cta magnetic" href="#contacto">Hablemos <span>↗</span></a>
+      <button class="menu-toggle" type="button" aria-label="Abrir navegación" aria-expanded="false" aria-controls="mobile-nav"><i></i><i></i></button>
+    </header>
+
+    <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+      <nav aria-label="Navegación móvil">
+        <a href="#servicios">Servicios</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#proyectos">Prototipos</a>
+        <a href="#planes">Empecemos</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <div class="mobile-nav-foot">
+        <a href="mailto:ingeniero.sanchez.06@gmail.com">ingeniero.sanchez.06@gmail.com</a>
+        <a href="https://wa.me/573052624583?text=Hola%20Lumina%20Dev%2C%20quiero%20hablar%20sobre%20un%20proyecto" target="_blank" rel="noopener">WhatsApp directo ↗</a>
+      </div>
+    </div>
+
+    <main id="main">
+      <section id="inicio" class="hero" data-theme="dark">
+        <div class="hero-media" data-hero-media>
+          <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.jpg" aria-hidden="true">
+            <source src="assets/hero-loop.webm" type="video/webm" />
+            <source src="assets/hero-loop.mp4" type="video/mp4" />
+          </video>
+          <img class="hero-fallback" src="assets/hero-poster.jpg" alt="" />
+          <div class="hero-scrim"></div>
+          <div class="hero-grid-overlay"></div>
+        </div>
+
+        <div class="hero-inner section-shell">
+          <div class="hero-top">
+            <p class="eyebrow hero-reveal"><span class="dot"></span>Estudio digital independiente para negocios LATAM · 2026</p>
+            <div class="hero-scroll-cue hero-reveal only-desktop" aria-hidden="true"><span>Scroll</span><i></i></div>
+          </div>
+
+          <h1 class="hero-title" data-split aria-label="Diseñamos lo que tu próxima gran idea merece.">
+            <span class="line"><span class="split-line">Diseñamos lo que</span></span>
+            <span class="line italic"><span class="split-line">tu próxima</span></span>
+            <span class="line"><span class="split-line">gran idea merece.</span></span>
+          </h1>
+
+          <div class="hero-bottom">
+            <p class="hero-reveal">Webs que se sienten vivas, explican con claridad y convierten curiosidad en confianza.</p>
+            <div class="hero-actions hero-reveal">
+              <a href="#proyectos" class="round-link magnetic" aria-label="Ver prototipos"><span>Explorar<br />proyectos</span><b>↓</b></a>
+              <a href="#contacto" class="text-cta magnetic">Hablemos de tu proyecto <span>↗</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="signal-strip" aria-label="Capacidades principales" data-theme="dark" data-reveal data-reveal-fade>
+        <div class="signal-track" data-marquee>
+          <div class="signal-set"><span>ESTRATEGIA</span><i>✦</i><span>DISEÑO CON INTENCIÓN</span><i>✦</i><span>DESARROLLO A MEDIDA</span><i>✦</i><span>SEO Y RENDIMIENTO</span><i>✦</i></div>
+          <div class="signal-set" aria-hidden="true"><span>ESTRATEGIA</span><i>✦</i><span>DISEÑO CON INTENCIÓN</span><i>✦</i><span>DESARROLLO A MEDIDA</span><i>✦</i><span>SEO Y RENDIMIENTO</span><i>✦</i></div>
+        </div>
+      </section>
+
+      <section class="stats-row section-shell" aria-label="Lumina Dev en cifras" data-reveal-group>
+        <div class="stat"><b data-counter="3">0</b><span>sistemas full-stack construidos de punta a punta</span></div>
+        <div class="stat"><b data-counter="100" data-suffix="%">0%</b><span>diseño a medida — cero plantillas genéricas</span></div>
+        <div class="stat"><b data-counter="72" data-suffix="h">0h</b><span>tiempo típico de primera propuesta</span></div>
+      </section>
+
+      <section id="servicios" class="services section-shell">
+        <div class="section-intro" data-reveal>
+          <p class="eyebrow">01 — Lo que hacemos</p>
+          <h2>Una presencia digital que <em>se siente inevitable.</em></h2>
+        </div>
+        <div class="service-list" data-reveal-group>
+          <article class="service-item"><span class="number">(01)</span><div class="service-icon">↗</div><div><h3>Landing pages</h3><p>Tu propuesta, reducida a su versión más clara y convincente.</p></div><span class="service-arrow">→</span></article>
+          <article class="service-item"><span class="number">(02)</span><div class="service-icon">◎</div><div><h3>Identidad web</h3><p>Sistemas visuales que hacen que una marca se reconozca al instante.</p></div><span class="service-arrow">→</span></article>
+          <article class="service-item"><span class="number">(03)</span><div class="service-icon">✳</div><div><h3>Experiencias interactivas</h3><p>Movimiento y detalle que invitan a quedarse un poco más.</p></div><span class="service-arrow">→</span></article>
+        </div>
+      </section>
+
+      <section id="proceso" class="process" data-theme="dark">
+        <div class="process-sticky section-shell">
+          <div class="process-copy"><p class="eyebrow">02 — Construimos en capas</p><h2>No es solo una página.<br /><em>Es una impresión.</em></h2><p>Deconstruimos tu idea hasta encontrar aquello que merece ser recordado.</p></div>
+          <div class="exploded-device" aria-label="Proceso de diseño en cuatro capas">
+            <div class="device-layer layer-result"><span>RESULTADO</span><div class="result-dot"></div><b>Listo para<br />conectar.</b></div>
+            <div class="device-layer layer-seo"><span>VISIBILIDAD</span><div class="seo-lines"><i></i><i></i><i></i></div><b>SEO que<br />trabaja.</b></div>
+            <div class="device-layer layer-code"><span>CÓDIGO</span><code>&lt;lumina /&gt;<br /> motion = true;<br /><i>build();</i></code></div>
+            <div class="device-layer layer-design"><span>DISEÑO</span><div class="shape-one"></div><div class="shape-two"></div><b>La idea<br />toma forma.</b></div>
+            <div class="layer-index"><span>01</span><span>02</span><span>03</span><span>04</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="narrative section-shell">
+        <div class="narrative-sticky">
+          <div class="narrative-title" data-reveal><p class="eyebrow">03 — De la idea a la pantalla</p><h2>Una historia<br />que avanza<br /><em>con intención.</em></h2><div class="story-progress"><span></span></div></div>
+          <div class="story-steps">
+            <article class="story-step is-active" data-step="01"><span>01</span><div><p class="story-kicker">DESCUBRIR</p><h3>Encontramos el centro de gravedad.</h3><p>Antes de diseñar, aclaramos la oferta, las personas a las que hablas y el siguiente paso que quieres provocar.</p><ul><li>Mapa de objetivos</li><li>Arquitectura de contenido</li><li>Dirección visual</li></ul></div><div class="story-art art-discover"><i></i><b>¿Por qué<br />ahora?</b></div></article>
+            <article class="story-step" data-step="02"><span>02</span><div><p class="story-kicker">DISEÑAR</p><h3>Convertimos claridad en una experiencia.</h3><p>Construimos una jerarquía que se entiende a primera vista y un sistema visual que se reconoce sin explicaciones.</p><ul><li>Wireframes narrativos</li><li>Sistema de interfaz</li><li>Prototipo navegable</li></ul></div><div class="story-art art-design"><i></i><i></i><b>Forma<br />+ ritmo</b></div></article>
+            <article class="story-step" data-step="03"><span>03</span><div><p class="story-kicker">ACTIVAR</p><h3>Hacemos que cada detalle cumpla una función.</h3><p>Programamos con atención al rendimiento, a la accesibilidad y a la forma en que la gente realmente navega.</p><ul><li>Interacciones con sentido</li><li>SEO técnico</li><li>Medición preparada</li></ul></div><div class="story-art art-launch"><i></i><b>Listo<br />para salir.</b></div></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="proyectos" class="projects section-shell">
+        <div class="project-heading" data-reveal><p class="eyebrow">04 — Tipos de página</p><h2>Una web para cada<br /><em>objetivo.</em></h2><p>Cada formato tiene una función clara. Abre cualquiera para explorar un prototipo funcional.</p></div>
+        <div class="project-grid" data-reveal-group>
+          <a class="project-card type-card corporate-card" href="prototipos/prototipo.html?tipo=corporativa"><span class="card-icon">⌂</span><div class="type-preview corp-preview"><i></i><i></i><i></i><b></b></div><div class="card-info"><strong>Corporativa <i>→</i></strong><p>Presencia institucional sólida y profesional.</p><span>SEO &nbsp;·&nbsp; Responsive &nbsp;·&nbsp; Equipo</span></div></a>
+          <a class="project-card type-card shop-card" href="prototipos/prototipo.html?tipo=ecommerce"><span class="card-icon">⌑</span><div class="type-preview shop-preview"><i></i><i></i><i></i><i></i><b></b></div><div class="card-info"><strong>E-commerce <i>→</i></strong><p>Tu tienda online lista para vender 24/7.</p><span>Carrito &nbsp;·&nbsp; Pagos &nbsp;·&nbsp; Catálogo</span></div></a>
+          <a class="project-card type-card blog-card" href="prototipos/prototipo.html?tipo=blog"><span class="card-icon">▤</span><div class="type-preview blog-preview"><i></i><i></i><i></i><i></i><b></b></div><div class="card-info"><strong>Blog <i>→</i></strong><p>Comparte contenido y posiciónate como referente.</p><span>Artículos &nbsp;·&nbsp; SEO &nbsp;·&nbsp; Categorías</span></div></a>
+          <a class="project-card type-card portfolio-card" href="prototipos/prototipo.html?tipo=portafolio"><span class="card-icon">▦</span><div class="type-preview portfolio-preview"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="card-info"><strong>Portafolio <i>→</i></strong><p>Muestra tu trabajo con un diseño memorable.</p><span>Galería &nbsp;·&nbsp; Casos &nbsp;·&nbsp; Animado</span></div></a>
+          <a class="project-card type-card landing-card" href="prototipos/prototipo.html?tipo=landing"><span class="card-icon">ϟ</span><div class="type-preview landing-preview"><i></i><i></i><i></i></div><div class="card-info"><strong>Landing page <i>→</i></strong><p>Una sola página, un solo objetivo: convertir.</p><span>Conversión &nbsp;·&nbsp; Rápida &nbsp;·&nbsp; Leads</span></div></a>
+        </div>
+      </section>
+
+      <section class="case-feature" data-theme="dark">
+        <div class="case-copy section-shell" data-reveal-group><p class="eyebrow">05 — Una experiencia completa</p><div><h2>Del primer vistazo<br />al <em>sí, quiero saber más.</em></h2><p>Una web no tiene que gritar para funcionar. Ordenamos la información, damos peso a lo esencial y usamos movimiento solo cuando ayuda a entender mejor.</p><a href="#contacto" class="text-link magnetic">Construyamos la tuya <span>↗</span></a></div></div>
+        <div class="case-window section-shell" data-reveal data-reveal-fade>
+          <div class="window-frame">
+            <div class="window-bar"><span></span><span></span><span></span><b>luminadev.studio / proyecto</b></div>
+            <div class="window-content">
+              <div class="window-media"><video autoplay muted loop playsinline preload="none" poster="assets/hero-poster.jpg" data-lazy-video="assets/hero-loop.mp4" aria-hidden="true"></video></div>
+              <div class="window-scrim"></div>
+              <div class="window-content-inner">
+                <p>UNA NUEVA FORMA DE ESTAR CERCA</p>
+                <h3>Todo empieza<br />con una <em>buena señal.</em></h3>
+                <button type="button" class="magnetic" data-demo-toast="Una interacción diseñada para guiar, no interrumpir.">Descubrir ahora <b>↗</b></button>
+              </div>
+            </div>
+          </div>
+          <div class="case-captions"><span>01. Mensaje claro</span><span>02. Prueba tangible</span><span>03. Acción sencilla</span></div>
+        </div>
+      </section>
+
+      <section id="planes" class="pricing section-shell">
+        <div class="pricing-heading" data-reveal><p class="eyebrow">06 — Cómo empezamos</p><h2>Trabajemos a la medida<br /><em>de tu presupuesto.</em></h2><p>Cada proyecto es distinto — por eso no publicamos una lista de precios fija. Conversamos primero y ahí definimos el alcance justo para lo que necesitás.</p></div>
+        <div class="pricing-grid" data-reveal-group>
+          <article class="price-card"><p class="plan-label">PASO 01</p><h3>Contanos<br />tu idea.</h3><p class="price-description">Una llamada corta para entender qué estás construyendo y qué necesitás resolver primero.</p><ul><li>Sin compromiso</li><li>Sin formularios eternos</li><li>Directo con quien construye</li></ul><span class="step-mark">01 / 03</span></article>
+          <article class="price-card featured"><span class="plan-tag">LO MÁS IMPORTANTE</span><p class="plan-label">PASO 02</p><h3>Armamos una propuesta<br />a tu medida.</h3><p class="price-description">Definimos alcance, tiempos y una inversión que se ajusta a lo que tenés disponible — no al revés.</p><ul><li>Alcance claro</li><li>Presupuesto ajustado a vos</li><li>Sin sorpresas después</li></ul><span class="step-mark">02 / 03</span></article>
+          <article class="price-card"><p class="plan-label">PASO 03</p><h3>Empezamos<br />cuando digas sí.</h3><p class="price-description">Ni un paso antes. Vos decidís con toda la información sobre la mesa.</p><ul><li>Cero presión</li><li>Fechas realistas</li><li>Comunicación constante</li></ul><span class="step-mark">03 / 03</span></article>
+        </div>
+        <div class="pricing-cta" data-reveal>
+          <p>¿Listo para contarnos tu idea y ver qué alcance tiene sentido para tu presupuesto?</p>
+          <div class="pricing-cta-actions">
+            <a href="#contacto" class="round-link magnetic"><span>Agendar<br />una llamada</span><b>↗</b></a>
+            <a href="https://wa.me/573052624583?text=Hola%20Lumina%20Dev%2C%20quiero%20agendar%20una%20llamada%20para%20hablar%20de%20mi%20proyecto" target="_blank" rel="noopener" class="text-cta magnetic">o escríbenos por WhatsApp <span>↗</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="voices section-shell">
+        <div class="voices-head" data-reveal><p class="eyebrow">07 — Lo que cambia</p><div><span class="quote-mark">"</span><p id="quote-text">Por fin sentimos que nuestra web cuenta lo que hacemos sin tener que explicarlo tres veces.</p><div class="quote-person"><b id="quote-name">Camila Rojas</b><span id="quote-role">Fundadora, Casa Nativa</span></div></div><div class="quote-controls"><button class="quote-prev magnetic" type="button" aria-label="Testimonio anterior">←</button><span><b id="quote-index">01</b> / 03</span><button class="quote-next magnetic" type="button" aria-label="Testimonio siguiente">→</button></div></div>
+      </section>
+
+      <section id="preguntas" class="faq section-shell">
+        <div class="faq-title" data-reveal><p class="eyebrow">08 — Preguntas frecuentes</p><h2>Todo empieza<br />con una buena<br /><em>conversación.</em></h2></div>
+        <div class="faq-list" data-reveal-group>
+          <article class="faq-item"><button aria-expanded="false"><span>¿Cuánto tiempo toma crear una página?</span><b>+</b></button><div><p>Una landing puede estar lista entre 2 y 3 semanas. Una web más completa normalmente necesita entre 4 y 6 semanas, según el contenido y los flujos.</p></div></article>
+          <article class="faq-item"><button aria-expanded="false"><span>¿Necesito tener todo el contenido listo?</span><b>+</b></button><div><p>No. Te guiamos con una estructura de contenido, preguntas y prioridades para que no tengas que resolverlo todo antes de empezar.</p></div></article>
+          <article class="faq-item"><button aria-expanded="false"><span>¿La página podrá crecer después?</span><b>+</b></button><div><p>Sí. Diseñamos con sistemas y componentes reutilizables, para que añadir una sección, producto o artículo no implique volver a empezar.</p></div></article>
+          <article class="faq-item"><button aria-expanded="false"><span>¿Qué pasa luego de publicar?</span><b>+</b></button><div><p>Te entregamos una guía de uso y un período de soporte inicial. Si el proyecto lo necesita, también definimos una bolsa mensual de evolución.</p></div></article>
+        </div>
+      </section>
+
+      <section id="contacto" class="contact section-shell">
+        <div class="contact-intro" data-reveal><p class="eyebrow">09 — Próximo paso</p><h2>Tu idea merece<br /><em>un lugar para brillar.</em></h2><p>Cuéntanos qué estás construyendo. Te respondemos con claridad, no con un pitch de ventas.</p><div class="contact-channels" data-reveal-group><a href="mailto:ingeniero.sanchez.06@gmail.com" class="magnetic">ingeniero.sanchez.06@gmail.com <span>↗</span></a><a href="https://wa.me/573052624583?text=Hola%20Lumina%20Dev%2C%20quiero%20hablar%20sobre%20un%20proyecto" target="_blank" rel="noopener" class="magnetic">Escríbenos por WhatsApp <span>↗</span></a></div></div>
+        <form class="contact-form" action="https://formspree.io/f/mjgnarvq" method="POST" novalidate data-reveal-group>
+          <div class="field">
+            <label for="f-nombre">Tu nombre</label>
+            <input required id="f-nombre" name="nombre" placeholder="¿Cómo te llamas?" autocomplete="name" />
+            <small class="field-error" data-error-for="nombre">Cuéntanos cómo te llamas.</small>
+          </div>
+          <div class="field">
+            <label for="f-email">Tu email</label>
+            <input required id="f-email" type="email" name="email" placeholder="Para responderte" autocomplete="email" />
+            <small class="field-error" data-error-for="email">Escribe un email válido.</small>
+          </div>
+          <div class="field">
+            <label for="f-mensaje">Cuéntanos un poco</label>
+            <textarea required id="f-mensaje" name="mensaje" rows="3" placeholder="¿Qué te gustaría crear?"></textarea>
+            <small class="field-error" data-error-for="mensaje">Contanos brevemente tu idea.</small>
+          </div>
+          <button class="send-button magnetic" type="submit"><span>Enviar mensaje</span><b>↗</b></button>
+          <small>Al enviar, aceptas que conversemos sobre tu proyecto.</small>
+          <div class="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+    </main>
+
+    <footer data-reveal><a class="brand" href="#inicio"><span class="brand-mark">L</span> LUMINA<span>DEV</span></a><p>© 2026 · Hecho desde la curiosidad</p><div><a href="#proyectos">Prototipos</a><a href="#contacto">Contacto</a><a href="#inicio">Arriba ↑</a></div></footer>
+
+  </body>
+</html>
