@@ -1,0 +1,10 @@
+# Lumina Dev
+User-agent: *
+Allow: /
+
+# Los prototipos se rastrean (los enlaces cuentan) pero no se indexan:
+# las cinco variantes son el mismo HTML con ?tipo= distinto y Google las
+# leería como contenido duplicado. El noindex vive en prototipos/prototipo.html.
+
+# TODO — al publicar en un dominio real, descomenta y ajusta:
+# Sitemap: https://TU-DOMINIO.com/sitemap.xml

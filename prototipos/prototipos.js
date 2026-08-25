@@ -7,7 +7,7 @@ const settings = {
   ecommerce: { name:'ATELIER 08', accent:'#925e31', soft:'#f1e2cd', html:ecommerce },
   blog: { name:'SÍNTESIS', accent:'#765bb0', soft:'#e5def0', html:blog },
   portafolio: { name:'MARA VEGA', accent:'#9c6726', soft:'#ebdebe', html:portafolio },
-  landing: { name:'CÍRCULO / RESET', accent:'#bf4e79', soft:'#f0dce5', html:landing }
+  landing: { name:'CÍRCULO / RESET', accent:'#a63a63', soft:'#f0dce5', html:landing }
 };
 const current = settings[tipo] || settings.corporativa;
 document.documentElement.style.setProperty('--accent', current.accent);
