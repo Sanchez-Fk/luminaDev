@@ -7,21 +7,51 @@
     <meta name="theme-color" content="#0a0a08" />
     <title>Lumina Dev — Experiencias digitales que brillan</title>
 
+    <!-- Favicon inline (data URI): sin petición extra de red. -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a08'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-weight='700' fill='%23d9fb55' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E" />
+    <link rel="apple-touch-icon" href="assets/hero-poster.jpg" />
+
     <meta property="og:title" content="Lumina Dev — Experiencias digitales que brillan" />
     <meta property="og:description" content="Diseñamos y construimos webs a medida, con movimiento y claridad, para negocios que quieren verse tan bien como funcionan." />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="assets/hero-poster.jpg" />
+    <meta property="og:site_name" content="Lumina Dev" />
+    <meta property="og:locale" content="es_ES" />
     <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- ==================================================================
+         TODO — AL PUBLICAR EN UN DOMINIO REAL
+         Descomenta este bloque y reemplaza https://TU-DOMINIO.com por la
+         URL real. Es el ÚNICO lugar del sitio que depende del dominio.
+         Van comentadas a propósito: un canonical apuntando a un dominio
+         inexistente es peor que no tener canonical, y og:image DEBE ser
+         absoluta o la preview de WhatsApp/LinkedIn no carga.
+         Recuerda añadir también la línea Sitemap: en robots.txt.
+         ==================================================================
+    <link rel="canonical" href="https://TU-DOMINIO.com/" />
+    <meta property="og:url" content="https://TU-DOMINIO.com/" />
+    <meta property="og:image" content="https://TU-DOMINIO.com/assets/hero-poster.jpg" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="720" />
+    <meta property="og:image:alt" content="Lumina Dev — estudio digital independiente" />
+    -->
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
-    <link rel="preload" as="video" href="assets/hero-loop.mp4" type="video/mp4" />
 
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
-    <script defer src="https://unpkg.com/lenis@1/dist/lenis.min.js"></script>
+    <!-- El póster es el LCP del hero: 30 KB y se pinta de inmediato.
+         Antes se precargaba hero-loop.mp4 (1.40 MB) mientras el <video>
+         listaba el .webm primero — Chrome/Firefox descargaban los dos,
+         2.64 MB antes de que la página fuera usable. -->
+    <link rel="preload" as="image" href="assets/hero-poster.jpg" fetchpriority="high" />
+
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="preconnect" href="https://unpkg.com" crossorigin />
+
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" crossorigin="anonymous"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" crossorigin="anonymous"></script>
+    <script defer src="https://unpkg.com/lenis@1/dist/lenis.min.js" crossorigin="anonymous"></script>
     <script defer src="script.js"></script>
 
     <script type="application/ld+json">
@@ -31,8 +61,7 @@
       "name": "Lumina Dev",
       "description": "Estudio digital independiente: landing pages, identidad web y experiencias interactivas a medida para negocios de LATAM.",
       "areaServed": "LATAM",
-      "email": "ingeniero.sanchez.06@gmail.com",
-      "url": "https://luminadev.studio"
+      "email": "ingeniero.sanchez.06@gmail.com"
     }
     </script>
   </head>
@@ -72,11 +101,14 @@
     <main id="main">
       <section id="inicio" class="hero" data-theme="dark">
         <div class="hero-media" data-hero-media>
-          <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.jpg" aria-hidden="true">
+          <!-- Sin autoplay y con preload="none": el vídeo no se descarga hasta
+               que script.js decide que vale la pena (viewport, movimiento
+               permitido, conexión no limitada). Sin JS queda el póster. -->
+          <video class="hero-video" muted loop playsinline preload="none" poster="assets/hero-poster.jpg" aria-hidden="true">
             <source src="assets/hero-loop.webm" type="video/webm" />
             <source src="assets/hero-loop.mp4" type="video/mp4" />
           </video>
-          <img class="hero-fallback" src="assets/hero-poster.jpg" alt="" />
+          <img class="hero-fallback" src="assets/hero-poster.jpg" alt="" width="1280" height="720" decoding="async" />
           <div class="hero-scrim"></div>
           <div class="hero-grid-overlay"></div>
         </div>
@@ -87,7 +119,7 @@
             <div class="hero-scroll-cue hero-reveal only-desktop" aria-hidden="true"><span>Scroll</span><i></i></div>
           </div>
 
-          <h1 class="hero-title" data-split aria-label="Diseñamos lo que tu próxima gran idea merece.">
+          <h1 class="hero-title" aria-label="Diseñamos lo que tu próxima gran idea merece.">
             <span class="line"><span class="split-line">Diseñamos lo que</span></span>
             <span class="line italic"><span class="split-line">tu próxima</span></span>
             <span class="line"><span class="split-line">gran idea merece.</span></span>
@@ -104,7 +136,7 @@
       </section>
 
       <section class="signal-strip" aria-label="Capacidades principales" data-theme="dark" data-reveal data-reveal-fade>
-        <div class="signal-track" data-marquee>
+        <div class="signal-track">
           <div class="signal-set"><span>ESTRATEGIA</span><i>✦</i><span>DISEÑO CON INTENCIÓN</span><i>✦</i><span>DESARROLLO A MEDIDA</span><i>✦</i><span>SEO Y RENDIMIENTO</span><i>✦</i></div>
           <div class="signal-set" aria-hidden="true"><span>ESTRATEGIA</span><i>✦</i><span>DISEÑO CON INTENCIÓN</span><i>✦</i><span>DESARROLLO A MEDIDA</span><i>✦</i><span>SEO Y RENDIMIENTO</span><i>✦</i></div>
         </div>
@@ -198,17 +230,34 @@
         </div>
       </section>
 
-      <section class="voices section-shell">
-        <div class="voices-head" data-reveal><p class="eyebrow">07 — Lo que cambia</p><div><span class="quote-mark">"</span><p id="quote-text">Por fin sentimos que nuestra web cuenta lo que hacemos sin tener que explicarlo tres veces.</p><div class="quote-person"><b id="quote-name">Camila Rojas</b><span id="quote-role">Fundadora, Casa Nativa</span></div></div><div class="quote-controls"><button class="quote-prev magnetic" type="button" aria-label="Testimonio anterior">←</button><span><b id="quote-index">01</b> / 03</span><button class="quote-next magnetic" type="button" aria-label="Testimonio siguiente">→</button></div></div>
+      <section class="proof-section section-shell" aria-labelledby="proof-title">
+        <div class="proof-head" data-reveal>
+          <p class="eyebrow">07 — Lo que sí podemos probar</p>
+          <h2 id="proof-title">Todo lo que ves acá está construido<br /><em>por quien te va a responder.</em></h2>
+        </div>
+        <ul class="proof-list" data-reveal-group>
+          <li>
+            <p class="proof-label">CÓDIGO PROPIO</p>
+            <p>Cero plantillas y cero constructores. HTML, CSS y JavaScript escritos para tu proyecto, que podés leer, auditar y llevarte.</p>
+          </li>
+          <li>
+            <p class="proof-label">PROTOTIPOS ABIERTOS</p>
+            <p>Los cinco prototipos de esta página son navegables, no capturas. Abrilos, tocá todo y mirá cómo se comportan antes de decidir.</p>
+          </li>
+          <li>
+            <p class="proof-label">TRATO DIRECTO</p>
+            <p>Hablás con quien diseña y programa. Sin intermediarios, sin cuentas de terceros y sin que la respuesta pase por tres personas.</p>
+          </li>
+        </ul>
       </section>
 
       <section id="preguntas" class="faq section-shell">
         <div class="faq-title" data-reveal><p class="eyebrow">08 — Preguntas frecuentes</p><h2>Todo empieza<br />con una buena<br /><em>conversación.</em></h2></div>
         <div class="faq-list" data-reveal-group>
-          <article class="faq-item"><button aria-expanded="false"><span>¿Cuánto tiempo toma crear una página?</span><b>+</b></button><div><p>Una landing puede estar lista entre 2 y 3 semanas. Una web más completa normalmente necesita entre 4 y 6 semanas, según el contenido y los flujos.</p></div></article>
-          <article class="faq-item"><button aria-expanded="false"><span>¿Necesito tener todo el contenido listo?</span><b>+</b></button><div><p>No. Te guiamos con una estructura de contenido, preguntas y prioridades para que no tengas que resolverlo todo antes de empezar.</p></div></article>
-          <article class="faq-item"><button aria-expanded="false"><span>¿La página podrá crecer después?</span><b>+</b></button><div><p>Sí. Diseñamos con sistemas y componentes reutilizables, para que añadir una sección, producto o artículo no implique volver a empezar.</p></div></article>
-          <article class="faq-item"><button aria-expanded="false"><span>¿Qué pasa luego de publicar?</span><b>+</b></button><div><p>Te entregamos una guía de uso y un período de soporte inicial. Si el proyecto lo necesita, también definimos una bolsa mensual de evolución.</p></div></article>
+          <article class="faq-item"><button id="faq-1-btn" aria-expanded="false" aria-controls="faq-1-panel"><span>¿Cuánto tiempo toma crear una página?</span><b aria-hidden="true">+</b></button><div id="faq-1-panel" role="region" aria-labelledby="faq-1-btn"><p>Una landing puede estar lista entre 2 y 3 semanas. Una web más completa normalmente necesita entre 4 y 6 semanas, según el contenido y los flujos.</p></div></article>
+          <article class="faq-item"><button id="faq-2-btn" aria-expanded="false" aria-controls="faq-2-panel"><span>¿Necesito tener todo el contenido listo?</span><b aria-hidden="true">+</b></button><div id="faq-2-panel" role="region" aria-labelledby="faq-2-btn"><p>No. Te guiamos con una estructura de contenido, preguntas y prioridades para que no tengas que resolverlo todo antes de empezar.</p></div></article>
+          <article class="faq-item"><button id="faq-3-btn" aria-expanded="false" aria-controls="faq-3-panel"><span>¿La página podrá crecer después?</span><b aria-hidden="true">+</b></button><div id="faq-3-panel" role="region" aria-labelledby="faq-3-btn"><p>Sí. Diseñamos con sistemas y componentes reutilizables, para que añadir una sección, producto o artículo no implique volver a empezar.</p></div></article>
+          <article class="faq-item"><button id="faq-4-btn" aria-expanded="false" aria-controls="faq-4-panel"><span>¿Qué pasa luego de publicar?</span><b aria-hidden="true">+</b></button><div id="faq-4-panel" role="region" aria-labelledby="faq-4-btn"><p>Te entregamos una guía de uso y un período de soporte inicial. Si el proyecto lo necesita, también definimos una bolsa mensual de evolución.</p></div></article>
         </div>
       </section>
 

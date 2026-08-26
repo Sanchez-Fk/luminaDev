@@ -41,7 +41,19 @@ window.addEventListener('DOMContentLoaded', () => {
   const themedSections = [...document.querySelectorAll('[data-theme="dark"]')];
 
   let lastY = window.scrollY;
-  let themeCheckQueued = false;
+  let scrollQueued = false;
+
+  // scrollHeight / innerHeight fuerzan un reflow al leerse. Antes se leían en
+  // CADA evento de scroll (y Lenis dispara ~60/s), así que el navegador
+  // recalculaba el layout en cada frame. Ahora se cachean y sólo se
+  // recalculan cuando algo puede haberlos cambiado.
+  let maxScroll = 0;
+  const measure = () => {
+    maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+  };
+  measure();
+  window.addEventListener('resize', measure, { passive: true });
+  window.addEventListener('load', measure);
 
   const currentThemeAtHeader = () => {
     const y = (header.offsetHeight || 83) * 0.6;
@@ -52,33 +64,54 @@ window.addEventListener('DOMContentLoaded', () => {
     return 'light';
   };
 
+  const glowEl = document.querySelector('.cursor-glow');
+
+  // Todo el trabajo de scroll ocurre una vez por frame, no una vez por evento.
   const refreshScrollUi = () => {
-    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-    const percentage = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+    scrollQueued = false;
+    const y = window.scrollY;
+    const percentage = maxScroll > 0 ? (y / maxScroll) * 100 : 0;
     if (progress) progress.style.width = `${percentage}%`;
-    header.classList.toggle('is-scrolled', window.scrollY > 30);
+    header.classList.toggle('is-scrolled', y > 30);
 
-    const goingDown = window.scrollY > lastY && window.scrollY > 140;
+    const goingDown = y > lastY && y > 140;
     header.classList.toggle('hide-up', goingDown && !mobileNav.classList.contains('open'));
-    lastY = window.scrollY;
+    lastY = y;
 
-    if (!themeCheckQueued) {
-      themeCheckQueued = true;
-      requestAnimationFrame(() => {
-        const theme = currentThemeAtHeader();
-        header.classList.toggle('on-light', theme === 'light');
-        document.querySelector('.cursor-glow')?.classList.toggle('on-light', theme === 'light');
-        document.querySelector('.cursor-glow')?.classList.toggle('on-dark', theme === 'dark');
-        themeCheckQueued = false;
-      });
-    }
+    const theme = currentThemeAtHeader();
+    header.classList.toggle('on-light', theme === 'light');
+    glowEl?.classList.toggle('on-light', theme === 'light');
+    glowEl?.classList.toggle('on-dark', theme === 'dark');
   };
-  window.addEventListener('scroll', refreshScrollUi, { passive: true });
+  const queueScrollUi = () => {
+    if (scrollQueued) return;
+    scrollQueued = true;
+    requestAnimationFrame(refreshScrollUi);
+  };
+  window.addEventListener('scroll', queueScrollUi, { passive: true });
   refreshScrollUi();
 
   /* ------------------------------------------------------------------
      Mobile navigation
   ------------------------------------------------------------------ */
+  // .mobile-nav sigue en visibility:hidden durante los .45s de la transición,
+  // y un elemento invisible no acepta foco: llamar a focus() de inmediato no
+  // hace nada. Se espera a que termine, con un plazo de seguridad por si el
+  // transitionend no llega (reduced-motion, pestaña en segundo plano).
+  const focusFirstNavLink = () => {
+    const first = mobileNav.querySelector('a');
+    if (!first) return;
+    let done = false;
+    const apply = () => {
+      if (done || !mobileNav.classList.contains('open')) return;
+      done = true;
+      first.focus();
+    };
+    if (getComputedStyle(mobileNav).visibility === 'visible') { apply(); return; }
+    mobileNav.addEventListener('transitionend', apply, { once: true });
+    window.setTimeout(apply, 550);
+  };
+
   const closeMobileNav = () => {
     menuToggle.setAttribute('aria-expanded', 'false');
     menuToggle.setAttribute('aria-label', 'Abrir navegación');
@@ -94,8 +127,18 @@ window.addEventListener('DOMContentLoaded', () => {
     mobileNav.classList.add('open');
     mobileNav.setAttribute('aria-hidden', 'false');
     document.body.classList.add('nav-open');
+    focusFirstNavLink();
   });
   mobileNav.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMobileNav));
+
+  // Escape cierra el menú y devuelve el foco al botón que lo abrió — sin esto
+  // el foco quedaba suelto detrás de una capa a pantalla completa.
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    if (menuToggle.getAttribute('aria-expanded') !== 'true') return;
+    closeMobileNav();
+    menuToggle.focus();
+  });
 
   /* ------------------------------------------------------------------
      Anchor links -> smooth scroll (Lenis-aware), closes mobile nav
@@ -121,18 +164,29 @@ window.addEventListener('DOMContentLoaded', () => {
   if (glow && finePointer && !reducedMotion) {
     let gx = window.innerWidth / 2, gy = window.innerHeight / 2, tx = gx, ty = gy;
     let active = false;
-    window.addEventListener('mousemove', (e) => {
-      tx = e.clientX; ty = e.clientY;
-      if (!active) { active = true; glow.classList.add('is-active'); gx = tx; gy = ty; }
-    }, { passive: true });
-    window.addEventListener('mouseleave', () => { active = false; glow.classList.remove('is-active'); });
+    let running = false;
+
+    // El bucle se apaga solo cuando el brillo ya alcanzó al puntero. Antes
+    // corría indefinidamente aunque el ratón llevara minutos quieto.
     const loop = () => {
       gx += (tx - gx) * 0.14;
       gy += (ty - gy) * 0.14;
       glow.style.transform = `translate3d(${gx}px, ${gy}px, 0)`;
+      if (Math.abs(tx - gx) < 0.5 && Math.abs(ty - gy) < 0.5) { running = false; return; }
       requestAnimationFrame(loop);
     };
-    requestAnimationFrame(loop);
+    const start = () => {
+      if (running) return;
+      running = true;
+      requestAnimationFrame(loop);
+    };
+
+    window.addEventListener('mousemove', (e) => {
+      tx = e.clientX; ty = e.clientY;
+      if (!active) { active = true; glow.classList.add('is-active'); gx = tx; gy = ty; }
+      start();
+    }, { passive: true });
+    window.addEventListener('mouseleave', () => { active = false; glow.classList.remove('is-active'); });
   }
 
   /* ------------------------------------------------------------------
@@ -176,25 +230,51 @@ window.addEventListener('DOMContentLoaded', () => {
   /* ------------------------------------------------------------------
      Hero video: graceful fallback if it can't play
   ------------------------------------------------------------------ */
+  // Conexión limitada o ahorro de datos activo: no se pide vídeo ninguno.
+  const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  const saveData = !!(connection && (connection.saveData || /(^|-)2g$/.test(connection.effectiveType || '')));
+  const skipVideo = reducedMotion || saveData;
+
   const heroMedia = document.querySelector('[data-hero-media]');
   const heroVideo = heroMedia?.querySelector('.hero-video');
   if (heroVideo) {
-    heroVideo.addEventListener('error', () => heroMedia.classList.add('video-failed'));
-    const playPromise = heroVideo.play();
-    if (playPromise && playPromise.catch) playPromise.catch(() => heroMedia.classList.add('video-failed'));
-    // Pause when far off-screen to save battery/CPU, resume when near.
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver((entries) => entries.forEach((entry) => {
-        if (entry.isIntersecting) heroVideo.play().catch(() => {});
-        else heroVideo.pause();
-      }), { threshold: 0.05 }).observe(heroVideo);
+    if (skipVideo) {
+      // El póster cuenta la misma historia por 30 KB en vez de 1.2 MB, y bajo
+      // prefers-reduced-motion un bucle de vídeo es justo lo que no se quiere.
+      heroMedia.classList.add('poster-only');
+    } else {
+      heroVideo.addEventListener('error', () => heroMedia.classList.add('video-failed'));
+      const tryPlay = () => {
+        const playPromise = heroVideo.play();
+        if (playPromise && playPromise.catch) playPromise.catch(() => heroMedia.classList.add('video-failed'));
+      };
+
+      // El <video> viene con preload="none": hasta acá no ha tocado la red.
+      // Arranca después de load para no competir con el CSS, las fuentes y
+      // el póster, que son lo que decide el LCP.
+      let heroStarted = false;
+      const startHeroVideo = () => {
+        if (heroStarted) return;
+        heroStarted = true;
+        heroVideo.preload = 'auto';
+        tryPlay();
+        // Ya descargándose, se pausa fuera de pantalla para no gastar batería.
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver((entries) => entries.forEach((entry) => {
+            if (entry.isIntersecting) tryPlay();
+            else heroVideo.pause();
+          }), { threshold: 0.05 }).observe(heroVideo);
+        }
+      };
+      if (document.readyState === 'complete') startHeroVideo();
+      else window.addEventListener('load', startHeroVideo, { once: true });
     }
   }
 
   /* ------------------------------------------------------------------
      Case-feature window video: lazy-loaded only when it scrolls near
   ------------------------------------------------------------------ */
-  const lazyVideo = document.querySelector('[data-lazy-video]');
+  const lazyVideo = skipVideo ? null : document.querySelector('[data-lazy-video]');
   if (lazyVideo && 'IntersectionObserver' in window) {
     const src = lazyVideo.dataset.lazyVideo;
     const io = new IntersectionObserver((entries) => entries.forEach((entry) => {
@@ -359,31 +439,6 @@ window.addEventListener('DOMContentLoaded', () => {
     item.classList.toggle('open', shouldOpen);
     button.setAttribute('aria-expanded', String(shouldOpen));
   }));
-
-  /* ------------------------------------------------------------------
-     Testimonial carousel
-  ------------------------------------------------------------------ */
-  const quotes = [
-    ['Por fin sentimos que nuestra web cuenta lo que hacemos sin tener que explicarlo tres veces.', 'Camila Rojas', 'Fundadora, Casa Nativa'],
-    ['El proceso nos ayudó a ordenar una idea que ya tenía valor, pero todavía no una forma clara de llegar a la gente.', 'Mateo Vélez', 'Director, Nómada Studio'],
-    ['No fue solo un cambio visual. Ahora cada persona entiende qué hacemos y cuál es el siguiente paso.', 'Laura Pineda', 'Co-fundadora, Taller Norte']
-  ];
-  let quoteIndex = 0;
-  const quoteText = document.querySelector('#quote-text');
-  const quoteName = document.querySelector('#quote-name');
-  const quoteRole = document.querySelector('#quote-role');
-  const quoteCounter = document.querySelector('#quote-index');
-  const updateQuote = (direction) => {
-    quoteIndex = (quoteIndex + direction + quotes.length) % quotes.length;
-    const [text, name, role] = quotes[quoteIndex];
-    if (motionEnabled) gsap.fromTo([quoteText, quoteName, quoteRole], { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, stagger: 0.05, ease: 'power2.out' });
-    if (quoteText) quoteText.textContent = text;
-    if (quoteName) quoteName.textContent = name;
-    if (quoteRole) quoteRole.textContent = role;
-    if (quoteCounter) quoteCounter.textContent = String(quoteIndex + 1).padStart(2, '0');
-  };
-  document.querySelector('.quote-prev')?.addEventListener('click', () => updateQuote(-1));
-  document.querySelector('.quote-next')?.addEventListener('click', () => updateQuote(1));
 
   /* ------------------------------------------------------------------
      Demo toast

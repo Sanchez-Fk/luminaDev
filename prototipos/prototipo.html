@@ -4,6 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Prototipo navegable creado por Lumina Dev." />
+    <!-- Las cinco variantes salen del mismo archivo con ?tipo=… distinto: para
+         un buscador son cinco URLs con el mismo HTML. follow deja que siga los
+         enlaces de vuelta al sitio; noindex evita el contenido duplicado. -->
+    <meta name="robots" content="noindex, follow" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a08'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-weight='700' fill='%23d9fb55' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E" />
     <title>Prototipo — Lumina Dev</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,7 +20,7 @@
     <div class="demo-progress" aria-hidden="true"><span></span></div>
     <div class="prototype-note">PROTOTIPO INTERACTIVO <span>·</span> SIN BACKEND</div>
     <header class="demo-header"><a class="demo-brand" href="../index.html#proyectos">← LUMINA DEV</a><span id="demo-label"></span><a href="../index.html#proyectos">Ver todos</a></header>
-    <main id="prototype" aria-live="polite"></main>
+    <main id="prototype"></main>
     <div id="toast" class="toast" role="status"></div>
   </body>
 </html>
