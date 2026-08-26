@@ -59,3 +59,26 @@ cuestan más credibilidad de la que suman.
 - **Vídeo del hero.** 1.4 MB (mp4) / 1.2 MB (webm) para un bucle ambiental.
   Recodificar a ~600 KB o recortar la duración se nota, aunque ya no bloquee
   la carga.
+
+## Herramientas de Claude Code en este repo
+
+`.claude/settings.json` y `.mcp.json` declaran plugins y un servidor MCP que se
+cargan automaticamente al abrir este repo con Claude Code. No hay nada
+vendorizado: son referencias a repos externos que Claude clona en su cache.
+
+| Que | Origen | Aporta |
+|---|---|---|
+| `refero` | [referodesign/refero_skill](https://github.com/referodesign/refero_skill) | Skill `refero-design` + MCP de investigacion de interfaces reales |
+| `taste-skill` | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | 13 skills de direccion visual (brutalist, minimalist, soft, redesign, stitch, brandkit, image-to-code...) |
+
+### El token de Refero
+
+`.mcp.json` referencia `${REFERO_API_KEY}`; el token **no** esta en el repo.
+Exportalo en tu shell antes de abrir Claude Code:
+
+```bash
+export REFERO_API_KEY="tu-token"   # en ~/.zshrc o ~/.bashrc
+```
+
+Sin la variable el MCP no autentica, pero la skill `refero-design` sigue
+funcionando: esta escrita para operar tambien sin las herramientas MCP.

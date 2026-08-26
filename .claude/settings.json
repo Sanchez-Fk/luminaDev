@@ -1,0 +1,20 @@
+{
+  "extraKnownMarketplaces": {
+    "refero": {
+      "source": {
+        "source": "github",
+        "repo": "referodesign/refero_skill"
+      }
+    },
+    "taste-skill": {
+      "source": {
+        "source": "github",
+        "repo": "Leonxlnx/taste-skill"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "refero@refero": true,
+    "taste-skill@taste-skill": true
+  }
+}
